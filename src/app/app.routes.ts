@@ -41,6 +41,12 @@ export const routes: Routes = [
         component: Login,
       },
 
+      // Vérification de l'adresse email.
+      {
+        path: 'verifier-email/:uid/:token',
+        component: Login,
+      },
+
       {
         path: 'mot-de-passe-oublie',
         component: MotDePasseOublie,

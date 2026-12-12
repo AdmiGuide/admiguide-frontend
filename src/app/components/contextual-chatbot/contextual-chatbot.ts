@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
-  LucideMessageCircle,
   LucideMessageCircleMore,
   LucideX,
   LucideFileText,
@@ -38,7 +37,6 @@ interface SuggestionChat {
 @Component({
   selector: 'app-contextual-chatbot',
   imports: [
-    LucideMessageCircle,
     LucideMessageCircleMore,
     LucideX,
     LucideFileText,
