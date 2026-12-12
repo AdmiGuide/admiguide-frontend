@@ -79,6 +79,29 @@ export class AuthService {
     );
   }
 
+  // Confirme l'adresse email avec le lien reçu.
+  verifyEmail(
+    uid: string,
+    token: string,
+  ): Observable<{ detail: string }> {
+    return this.http.post<{ detail: string }>(
+      `${environment.apiUrl}/auth/verify-email/${uid}/${token}/`,
+      {},
+    );
+  }
+
+  // Demande un nouveau lien de vérification.
+  resendVerificationEmail(
+    email: string,
+  ): Observable<{ detail: string }> {
+    return this.http.post<{ detail: string }>(
+      `${environment.apiUrl}/auth/resend-verification/`,
+      {
+        email,
+      },
+    );
+  }
+
   // Demande l'envoi d'un lien de réinitialisation du mot de passe.
   requestPasswordReset(
     email: string,

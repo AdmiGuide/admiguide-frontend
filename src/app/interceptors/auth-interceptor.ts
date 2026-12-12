@@ -16,11 +16,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const accessToken = authService.getAccessToken();
 
-  // Les routes d'authentification n'ont pas besoin du Bearer token.
+  // Les routes publiques d'authentification
+  // n'ont pas besoin du Bearer token.
   const isAuthRequest =
     req.url.includes('/auth/login/') ||
     req.url.includes('/auth/register/') ||
-    req.url.includes('/auth/refresh/');
+    req.url.includes('/auth/refresh/') ||
+    req.url.includes('/auth/verify-email/') ||
+    req.url.includes('/auth/resend-verification/') ||
+    req.url.includes('/auth/password-reset/') ||
+    req.url.includes('/auth/password-reset-confirm/');
 
   const request =
     accessToken && !isAuthRequest
@@ -35,12 +40,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: HttpErrorResponse) => {
       const refreshToken = authService.getRefreshToken();
 
-      // Tente un refresh uniquement après un 401 pertinent.
+      // Tente un refresh uniquement pour une requête protégée.
       const canRefresh =
         error.status === 401 &&
         !!refreshToken &&
-        !req.url.includes('/auth/login/') &&
-        !req.url.includes('/auth/refresh/');
+        !isAuthRequest;
 
       if (!canRefresh) {
         return throwError(() => error);

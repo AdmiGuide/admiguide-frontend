@@ -9,7 +9,6 @@ import { Router, RouterLink } from '@angular/router';
 import {
   LucideArrowRight,
   LucideFileText,
-  LucideHistory,
   LucideUserRound,
 } from '@lucide/angular';
 
@@ -22,7 +21,6 @@ import { AuthService } from '../../services/auth.service';
     RouterLink,
     LucideArrowRight,
     LucideFileText,
-    LucideHistory,
     LucideUserRound,
   ],
   templateUrl: './register.html',
@@ -113,10 +111,13 @@ export class Register {
         password,
       })
       .subscribe({
-        // Après création du compte, l'utilisateur
-        // est redirigé vers la page de connexion.
+        // Redirige vers la connexion après la création du compte.
         next: () => {
-          this.router.navigate(['/connexion']);
+          this.router.navigate(['/connexion'], {
+            state: {
+              registrationEmail: email.trim(),
+            },
+          });
         },
 
         // Gère les erreurs retournées par l'API Django.
